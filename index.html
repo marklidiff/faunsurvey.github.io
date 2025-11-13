@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <title>牧神午後問卷自動統計</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body { font-family: system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK TC","Microsoft JhengHei","PingFang TC",Arial; padding:20px; max-width:900px; margin:auto; color:#111; }
+    h1 { margin-top:0; }
+    .question { border:1px solid #e0e0e0; padding:12px; margin-bottom:12px; border-radius:6px; }
+    .options { margin-top:6px; }
+    label { display:block; margin:6px 0; cursor:pointer; }
+    button { padding:10px 14px; font-size:16px; margin-right:8px; }
+    .results { margin-top:18px; }
+    table { border-collapse:collapse; width:100%; }
+    th, td { padding:8px; border:1px solid #ddd; text-align:left; }
+    .bar { height:18px; background:#3b82f6; display:inline-block; vertical-align:middle; border-radius:4px; }
+    .bar-wrap { background:#f1f5f9; height:18px; border-radius:4px; display:block; width:100%; }
+    .small { font-size:13px; color:#555; }
+    .qa-breakdown { margin-top:12px; }
+    .top { background:#f8fafc; padding:8px; border-radius:6px; }
+  </style>
+</head>
+<body>
+  <h1>問卷 — 自動統計（每題必填）</h1>
+  <p class="small">請完成全部 9 題後再按「計算結果」。</p>
+
+  <form id="surveyForm">
+    <!-- 問題 -->
+    <div class="question">
+      <strong>1. 對於自己的「死亡」，你是否會惧怕？</strong>
+      <div class="options">
+        <label><input type="radio" name="q1" value="a" required> a. 經常會（阮语+1、澄+2）</label>
+        <label><input type="radio" name="q1" value="b"> b. 不會（换青+1、央拉+3）</label>
+        <label><input type="radio" name="q1" value="c"> c. 偶爾會（达瓦+1、炬+1）</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <strong>2. 對於身邊親人、朋友或愛人的「死亡」，你是否會惧怕？</strong>
+      <div class="options">
+        <label><input type="radio" name="q2" value="a" required> a. 經常會（澄+3、达瓦+3、阮语+2）</label>
+        <label><input type="radio" name="q2" value="b"> b. 不會（换青+3）</label>
+        <label><input type="radio" name="q2" value="c"> c. 偶爾會（央拉+1、炬+2）</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <strong>3. 見證其他人的「生離死別」，你覺得你的共情能力如何？</strong>
+      <div class="options">
+        <label><input type="radio" name="q3" value="a" required> a. 較強（澄+3、炬+2）</label>
+        <label><input type="radio" name="q3" value="b"> b. 還行（阮语+1、达瓦+1）</label>
+        <label><input type="radio" name="q3" value="c"> c. 較弱（央拉+2、换青+3）</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <strong>4. 你是否經常會陷入自我懷疑、自我糾結的狀態中？</strong>
+      <div class="options">
+        <label><input type="radio" name="q4" value="a" required> a. 會（澄+3、达瓦+2）</label>
+        <label><input type="radio" name="q4" value="b"> b. 不會（央拉+2、换青+3）</label>
+        <label><input type="radio" name="q4" value="c"> c. 偶爾會（阮语+1、炬+2）</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <strong>5. 在情感關係中，你是偏向付出型，還是偏向被付出型？</strong>
+      <div class="options">
+        <label><input type="radio" name="q5" value="a" required> a. 偏向付出型（换青+2）</label>
+        <label><input type="radio" name="q5" value="b"> b. 偏向被付出型（炬+3、澄+2、阮语+2）</label>
+        <label><input type="radio" name="q5" value="c"> c. 兩者差不多（达瓦+1、央拉+1）</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <strong>6. 在情感關係中，你是一个容易沉缅於過去經歷的人嗎？<span class="small">（第一部分：皮下思考）</span></strong>
+      <div class="options">
+        <label><input type="radio" name="q6" value="a" required> a. 是（阮语+3、澄+2）</label>
+        <label><input type="radio" name="q6" value="b"> b. 不是（央拉+1、换青+1）</label>
+        <label><input type="radio" name="q6" value="c"> c. 偶爾是（炬+3、达瓦+1）</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <strong>7. 在情感關係中，你是一个占有欲、控制欲強的人嗎？</strong>
+      <div class="options">
+        <label><input type="radio" name="q7" value="a" required> a. 是（阮语+3、换青+3）</label>
+        <label><input type="radio" name="q7" value="b"> b. 不是（央拉+3）</label>
+        <label><input type="radio" name="q7" value="c"> c. 偶爾是（达瓦+1、炬+1、澄+1）</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <strong>8. 在情感關係中，你更在意的是真實的接觸陪伴，還是情感思想的共鳴？</strong>
+      <div class="options">
+        <label><input type="radio" name="q8" value="a" required> a. 真實的接觸陪伴（阮语+3、炬+2、換青+1）</label>
+        <label><input type="radio" name="q8" value="b"> b. 精神思想的共鳴（央拉+3、达瓦+3、澄+1）</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <strong>9. 你是一个喜歡打電子遊戲/探索虛擬世界的人嗎？</strong>
+      <div class="options">
+        <label><input type="radio" name="q9" value="a" required> a. 是（达瓦+3，阮语+1）</label>
+        <label><input type="radio" name="q9" value="b"> b. 不是（其餘+0）</label>
+      </div>
+    </div>
+
+    <div style="margin-top:10px;">
+      <button type="button" id="calcBtn">計算結果</button>
+      <button type="button" id="resetBtn">重設</button>
+    </div>
+  </form>
+
+  <div id="results" class="results" aria-live="polite"></div>
+
+<script>
+(function(){
+  const personas = ["阮语","澄","换青","央拉","达瓦","炬"];
+
+  const scoreMap = {
+    q1:{a:{"阮语":1,"澄":2},b:{"换青":1,"央拉":3},c:{"达瓦":1,"炬":1}},
+    q2:{a:{"澄":3,"达瓦":3,"阮语":2},b:{"换青":3},c:{"央拉":1,"炬":2}},
+    q3:{a:{"澄":3,"炬":2},b:{"阮语":1,"达瓦":1},c:{"央拉":2,"换青":3}},
+    q4:{a:{"澄":3,"达瓦":2},b:{"央拉":2,"换青":3},c:{"阮语":1,"炬":2}},
+    q5:{a:{"换青":2},b:{"炬":3,"澄":2,"阮语":2},c:{"达瓦":1,"央拉":1}},
+    q6:{a:{"阮语":3,"澄":2},b:{"央拉":1,"换青":1},c:{"炬":3,"达瓦":1}},
+    q7:{a:{"阮语":3,"换青":3},b:{"央拉":3},c:{"达瓦":1,"炬":1,"澄":1}},
+    q8:{a:{"阮语":3,"炬":2,"换青":1},b:{"央拉":3,"达瓦":3,"澄":1}},
+    q9:{a:{"达瓦":3,"阮语":1},b:{}}
+  };
+
+  function getFormValues() {
+    const data = {};
+    for(let i=1;i<=9;i++){
+      const name="q"+i;
+      const el=document.querySelector(`input[name="${name}"]:checked`);
+      data[name]=el?el.value:null;
+    }
+    return data;
+  }
+
+  function validateAllAnswered(vals){
+    const unanswered=[];
+    for(let i=1;i<=9;i++){
+      if(!vals["q"+i]) unanswered.push(i);
+    }
+    return unanswered;
+  }
+
+  function calculate(){
+    const vals=getFormValues();
+    const totals={}; personas.forEach(p=>totals[p]=0);
+    const breakdown={};
+    for(const q in vals){
+      const choice=vals[q];
+      breakdown[q]={choice:choice,adds:{}};
+      if(choice && scoreMap[q][choice]){
+        const adds=scoreMap[q][choice];
+        for(const p in adds){
+          totals[p]+=adds[p];
+          breakdown[q].adds[p]=adds[p];
+        }
+      }
+    }
+    return {totals,breakdown};
+  }
+
+  function renderResults(res){
+    const container=document.getElementById("results");
+    container.innerHTML="";
+    const totals=res.totals;
+    const breakdown=res.breakdown;
+    const sum=Object.values(totals).reduce((a,b)=>a+b,0);
+
+    const top=document.createElement("div");
+    top.className="top";
+    top.innerHTML=`<strong>總分：</strong>${sum} 分`;
+    container.appendChild(top);
+
+    const table=document.createElement("table");
+    table.innerHTML="<thead><tr><th>角色</th><th>分數</th><th>百分比</th><th>圖示</th></tr></thead>";
+    const tbody=document.createElement("tbody");
+    const order=Object.keys(totals).sort((a,b)=>totals[b]-totals[a]);
+    for(const p of order){
+      const pct=sum>0?(totals[p]/sum*100):0;
+      const tr=document.createElement("tr");
+      tr.innerHTML=`<td>${p}</td><td>${totals[p]}</td><td>${pct.toFixed(1)}%</td><td><div class="bar-wrap"><div class="bar" style="width:${pct.toFixed(1)}%;"></div></div></td>`;
+      tbody.appendChild(tr);
+    }
+    table.appendChild(tbody);
+    container.appendChild(table);
+  }
+
+  document.getElementById("calcBtn").addEventListener("click",function(){
+    const vals=getFormValues();
+    const missing=validateAllAnswered(vals);
+    if(missing.length>0){
+      alert("請完成所有題目再提交！（未答題號：" + missing.join(", ") + "）");
+      return;
+    }
+    const res=calculate();
+    renderResults(res);
+  });
+
+  document.getElementById("resetBtn").addEventListener("click",function(){
+    document.getElementById("surveyForm").reset();
+    document.getElementById("results").innerHTML="";
+  });
+})();
+</script>
+</body>
+</html>
